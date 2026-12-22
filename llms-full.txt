@@ -269,7 +269,8 @@ Terminal
 ```
 $ curl -fsSL https://brainbridge.sh/install | sh
 
-$ brainbridge save --kind decision --source "<who>, <date>" "<what was decided>" --why "<the reason>"
+$ brainbridge save --kind decision --source "<who>, <date>" \
+    "<what was decided>" --why "<the reason>"
 $ brainbridge recall <topic>
 $ brainbridge wake
 ```

@@ -649,7 +649,8 @@ I KEEP        31  LONG-TERM    I SHARE        6  MINDMELDS</pre></div></li><li c
 <div class="codetabs"><div role="tablist" aria-label="Install"><button type="button" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="true">CLI</button><button type="button" role="tab" id="tab-3" aria-controls="pane-3" aria-selected="false">MCP</button></div></div>
 <div class="code" role="tabpanel" id="pane-2" aria-labelledby="tab-2"><div><span>Terminal</span><button type="button">Copy</button></div><pre>$ curl -fsSL https://brainbridge.sh/install | sh
 
-$ brainbridge save --kind decision --source "&lt;who&gt;, &lt;date&gt;" "&lt;what was decided&gt;" --why "&lt;the reason&gt;"
+$ brainbridge save --kind decision --source "&lt;who&gt;, &lt;date&gt;" \
+    "&lt;what was decided&gt;" --why "&lt;the reason&gt;"
 $ brainbridge recall &lt;topic&gt;
 $ brainbridge wake</pre></div>
 <div class="code" role="tabpanel" id="pane-3" aria-labelledby="tab-3" hidden><div><span>Any MCP client · Claude Code shown</span><button type="button">Copy</button></div><pre>$ claude mcp add brainbridge -e BRAINBRIDGE_AS=&lt;your.handle&gt; -- \
