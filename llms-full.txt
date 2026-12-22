@@ -12,11 +12,9 @@ Memory
 
 # BrainBridge
 
-Your agents remember why.
-
 Agents do better work when they remember the reason why.
 
-Open memory for AI agents. It survives sessions and compression, and moves between accounts, frontier models and even the agents your team shares.
+BrainBridge survives sessions and compression, and moves between accounts, frontier models and even the agents your team shares.
 
 LAUNCH November 11, 2026, 11:11 am PST
 
