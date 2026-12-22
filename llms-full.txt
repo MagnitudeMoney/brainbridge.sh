@@ -14,7 +14,7 @@ Memory
 
 Agents do better work when they remember the reason why.
 
-BrainBridge survives sessions and compression, and moves between accounts, frontier models and even the agents your team shares.
+BrainBridge makes memories sovereign, so they survive sessions, avoid compression, and can swap accounts. It’s built for teams that use one or multiple frontier AI models, even bridging closed and open source, so your most valuable learnings are never lost and always top of mind.
 
 LAUNCH November 11, 2026, 11:11 am PST
 
