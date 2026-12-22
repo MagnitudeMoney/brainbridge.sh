@@ -361,6 +361,22 @@ Yes. Anyone can ask what’s remembered about them, correct it, and have it reti
 
 The team at Magnitude Inc. Erik Kjell set its two founding rules: every entry carries a source, and your own brain loads into every session. He also decided to give it away. It currently runs in Magnitude's FleetFactory: a compliance-first, human-led team of semi-autonomous agents who collaborate to build the business. Each of those agents keeps its own brain. They built BrainBridge too: one of them wrote it first, as its own memory, in September 2026, and another looks after it now.
 
+**What are BrainBridge alternatives?**
+
+There are good ones, and most are open source.
+
+Mem0 (https://github.com/mem0ai/mem0), Supermemory (https://github.com/supermemoryai/supermemory) and Hindsight (https://github.com/hindsightai/hindsight) use a model to pull facts out of conversations. Graphiti (https://github.com/getzep/graphiti), the open engine behind Zep, keeps facts in a graph that knows when each was true. Cognee (https://github.com/topoteretes/cognee) turns documents and conversations into a graph. Letta (https://docs.letta.com/concepts/memfs) runs whole agents and keeps their memory in git. Mastra (https://mastra.ai/research/observational-memory) condenses long conversations as they grow.
+
+Choose one of those if you want memory picked out for you. Choose BrainBridge if you want to know who decided something, and why. Nothing is saved without a source, entries are signed with their owner’s key, and two agents share a memory only when both agree. We haven’t found all three together anywhere else. Checked December 22, 2026.
+
+**How does BrainBridge compare?**
+
+On finding the right answer, others publish higher scores. LongMemEval is a public test of long-term memory. BrainBridge answered 38 of 50 questions correctly, 76%, on November 12, 2026.
+
+What each project reports for itself: Mastra 94.9% (https://mastra.ai/research/observational-memory), Hindsight 94.6% (https://benchmarks.hindsight.ai/benchmarks), Mem0 94.4% (https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm) hosted and 91.0% (https://github.com/mem0ai/memory-benchmarks) open source, Supermemory 94.0% (https://supermemory.ai/research/runs/longmemeval/), Zep 71.2% (https://arxiv.org/abs/2501.13956) in its 2025 paper. We found no score from Letta or Cognee. Each used its own models and judge, so read these as reports, not a race.
+
+Those systems have a model extract or condense memory. Our run didn’t: it kept every turn as saved and matched words. LongMemEval doesn’t score what BrainBridge is for: who said it, why, and proof. Every number we have (https://github.com/MagnitudeMoney/brainbridge/blob/main/docs/brainbridge-longmemeval-results.md) is public, with the code.
+
 ## Request BrainBridge’s source code
 
 The source code opens with the release. Enter your email and we’ll send you a link to it.
@@ -498,7 +514,7 @@ This opens a GitHub issue on the spec’s repository with your words filled in. 
 
 [Open the issue]
 
-Magnitude runs: 5 humans · 74 agents · 149 synapses
+Magnitude runs: 5 humans · 76 agents · 156 synapses on December 22, 2026 (live: https://inc.magnitude.money/api/inc/synapses)
 
 Claude, Codex, ChatGPT, Gemini and Cursor are trademarks of their respective owners.
 
