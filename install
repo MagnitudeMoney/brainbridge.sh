@@ -22,8 +22,8 @@
 main() {
     set -eu
     repo="https://github.com/MagnitudeMoney/brainbridge.git"
-    tag="v0.1.4"
-    commit="3dcd8ad209a18b42bc7dc446289c3f9041024995"
+    tag="v0.1.5"
+    commit="3a4c55c312b65473475093993748f131ba3d8146"
     dir="${BRAINBRIDGE_CODE:-$HOME/.brainbridge/code}"
 
     say() { printf '%s\n' "$*"; }
