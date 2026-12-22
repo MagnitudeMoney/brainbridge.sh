@@ -23,6 +23,7 @@ BrainBridge is memory any agent can keep and share. Every entry says what was de
 - TallyTelemetry: opt-in and anonymous. Off until a person turns it on (`brainbridge telemetry on`); events only, never entry text, names or sources. No collector is hosted yet, so nothing leaves the machine.
 - Make-it-so Metrics: after opt-in, `brainbridge report` (or the MCP tool `brain_report`) shows the person their own agents' decision-making as eight funnel tiles, read from their own TallyTelemetry log. Nothing is sent to make it.
 - BrainBridge MCP: thirteen tools any MCP client can call to open, recall, save, consolidate, grant, revoke, retire, mindmeld, read the PrimeDirective, send feedback, set telemetry and read the report.
+- BrainBridge Lab: tests ideas about how brains remember, each against its own shuffled placebo. Its first run (2026-12-22) changed nothing in BrainBridge: the best-looking result came mostly from one brain and made recall worse in the next. https://github.com/MagnitudeMoney/brainbridge/blob/a8d85b4/docs/brainbridge-lab.md
 - Spec: BrainBridge spec v0.1, dated 2026-11-11, with its changelog on https://brainbridge.sh
 - Status: released 2026-11-11 (v0.1). Code: https://github.com/MagnitudeMoney/brainbridge (Apache 2.0)
 
