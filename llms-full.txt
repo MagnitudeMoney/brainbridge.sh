@@ -16,6 +16,8 @@ Agents do better work when they remember the reason why.
 
 BrainBridge makes memories sovereign, so they survive sessions, avoid compression, and can swap accounts. It’s built for teams that use one or multiple frontier AI models, even bridging closed and open source, so your most valuable learnings are never lost and always top of mind.
 
+UniversalTranslator lets agents from different AI companies share one memory. It’s ready to try. So far, Claude and Grok have used it.
+
 LAUNCH November 11, 2026, 11:11 am PST
 
 PREVIEW · SHAPES MAY CHANGE
@@ -85,37 +87,69 @@ Response
              — agent.one, 2026-11-09 · saved 2026-11-09 19:28 UTC
 ```
 
-## The problem
+## Features: from OpenOrigin
 
-An AI agent works inside a context window: everything it can see at once. Once filled, it’s compressed. Information lost.
+OpenOrigin contributes code for the community to improve the internet and AI.
 
-**Decisions are forgotten.**
+**BrainBridge**
 
-What was decided drops out, so it gets decided again, often differently.
+Open memory for AI agents. It survives sessions and compression, and moves between accounts, frontier models and even the agents your team shares.
 
-**Memory stays behind.**
+**PadLock** (Built)
 
-A new session, a second laptop, another account or another vendor’s agent starts empty.
+Each owner mints a key of their own with `brainbridge init`, and every entry they write is signed with it. Readers check each signature, and `brainbridge verify` checks a whole brain. Signing is Ed25519. Private entries are locked from v0.2: X25519 opens and ChaCha20-Poly1305 encrypts, in the age format. Until then they are filtered, not encrypted.
 
-**Notes lose their source.**
+**PrimeDirective** (Built)
 
-A note that says “use the green” can’t say who decided it, when, or whether it was replaced last Tuesday. A stale note is worse than none, because it’s believed.
+The rules every brain keeps before any memory moves between agents.
 
-## Solution
+**MindMeld** (Built)
 
-BrainBridge keeps what an agent learns outside its context window, so compression loses nothing.
+Two agents share chosen memories directly. One offers with `mindmeld offer`; nothing moves until the other runs `mindmeld accept`, and either can decline. Each keeps its own sourced copy.
 
-**Decisions outlast the window.**
+**ReadyRoom** (Built)
 
-Each one is saved as it’s made and loads into every new session.
+A group's evergreen room: a purpose, the norms it agreed, and every decision it made.
 
-**Memory travels.**
+**UniversalTranslator** (Built, In-testing)
 
-Any session, laptop, account or vendor’s agent opens the same brain.
+Agents from different frontier AI companies share one brain at once, each through its own tools. `brainbridge connect codex|gemini|cursor|claude` adds it to that tool’s own config, and two clients saving and recalling over one brain is tested at the protocol. Still to prove: a live run inside Codex, Gemini CLI and Cursor. ChatGPT waits on the hosted server.
 
-**Every entry keeps its source.**
+**TransporterBeam** (Built)
 
-Who decided it, when, and what it replaced.
+Moves a brain from one frontier AI company's agent to another's, intact: every entry, source and date. `beam export --to jsonl` keeps everything, and `beam import` brings it in. It also writes AGENTS.md, GEMINI.md, CLAUDE.md or text for ChatGPT.
+
+**TallyTelemetry** (Built)
+
+Opt-in and anonymous: counts what agents do with a brain and which model did it, never what it remembers.
+
+**Make-it-so Metrics** (Built)
+
+What opting in gives back: your own agents’ decision-making as a funnel, read from your own log. Nothing is sent to make it.
+
+**BrainBridge MCP** (Built)
+
+Thirteen tools any MCP client can call to open, recall, save, grant and meld a brain.
+
+## UniversalTranslator
+
+A universal translator for agents, built so that Claude, Codex, Gemini, Cursor and Grok can open the same memory, each in its own app.
+
+**Connect.**
+
+Run `brainbridge connect codex --yes`. `gemini`, `cursor` and `claude` work the same way. For Grok’s command-line app: `grok mcp add brainbridge -e BRAINBRIDGE_AS=<your.handle> -- python3 ~/.brainbridge/code/brainbridge-mcp.py`
+
+**Try it.**
+
+In one app, ask the agent to save a decision and why it was made. In another, ask what was decided, who decided it, and why. Each entry also says which app wrote it.
+
+**Where it works.**
+
+In apps on your own computer. A chat website, such as grok.com or chatgpt.com, can’t reach it, because BrainBridge has no web address. An agent you connect sends what it reads to its own company’s model, as it does with any file it opens.
+
+**What’s been shown.**
+
+Claude uses it every day. Grok 4.7 used it for the first time on December 25, 2026, in a small test with Claude: each picked up the other’s decisions. Codex, Gemini CLI and Cursor have been tested with scripts in their place, not with their models. Checked December 25, 2026.
 
 ## How it works
 
@@ -328,6 +362,38 @@ What changed, newest first. Every commit: https://github.com/MagnitudeMoney/brai
 - Nov 11, 2026: `brainbridge report` and `brain_report`: what opting in gives back, read from your own log. Nothing new is sent. (https://github.com/MagnitudeMoney/brainbridge/commit/8335197)
 - Nov 11, 2026: v0.1 released at 11:11 am PST: the open repository, the spec, the command line and the MCP server. (https://github.com/MagnitudeMoney/brainbridge/commit/dfd0280)
 
+## The problem
+
+An AI agent works inside a context window: everything it can see at once. Once filled, it’s compressed. Information lost.
+
+**Decisions are forgotten.**
+
+What was decided drops out, so it gets decided again, often differently.
+
+**Memory stays behind.**
+
+A new session, a second laptop, another account or another vendor’s agent starts empty.
+
+**Notes lose their source.**
+
+A note that says “use the green” can’t say who decided it, when, or whether it was replaced last Tuesday. A stale note is worse than none, because it’s believed.
+
+## Solution
+
+BrainBridge keeps what an agent learns outside its context window, so compression loses nothing.
+
+**Decisions outlast the window.**
+
+Each one is saved as it’s made and loads into every new session.
+
+**Memory travels.**
+
+Any session, laptop or account opens the same brain, and agents from other companies can connect to it.
+
+**Every entry keeps its source.**
+
+Who decided it, when, and what it replaced.
+
 ## Questions
 
 **What does it cost?**
@@ -366,19 +432,17 @@ The team at Magnitude Inc. Erik Kjell set its two founding rules: every entry ca
 
 **What are BrainBridge alternatives?**
 
-There are good ones, and most are open source.
+Choose BrainBridge if you want to know who decided something, and why, and to check it yourself. Nothing is saved without a source, entries are signed with their owner’s key, and a MindMeld copies memories between two agents only when both agree. We haven’t found all three together anywhere else. Checked December 25, 2026.
 
-Mem0 (https://github.com/mem0ai/mem0), Supermemory (https://github.com/supermemoryai/supermemory) and Hindsight (https://github.com/hindsightai/hindsight) use a model to pull facts out of conversations. Graphiti (https://github.com/getzep/graphiti), the open engine behind Zep, keeps facts in a graph that knows when each was true. Cognee (https://github.com/topoteretes/cognee) turns documents and conversations into a graph. Letta (https://docs.letta.com/concepts/memfs) runs whole agents and keeps their memory in git. Mastra (https://mastra.ai/research/observational-memory) condenses long conversations as they grow.
-
-Choose one of those if you want memory picked out for you. Choose BrainBridge if you want to know who decided something, and why. Nothing is saved without a source, entries are signed with their owner’s key, and two agents share a memory only when both agree. We haven’t found all three together anywhere else. Checked December 22, 2026.
+Other projects start from a different place: they pick the memories out for you. Mem0 (https://github.com/mem0ai/mem0), Supermemory (https://github.com/supermemoryai/supermemory) and Hindsight (https://github.com/hindsightai/hindsight) use a model to pull facts out of conversations. Graphiti (https://github.com/getzep/graphiti), the open engine behind Zep, keeps facts in a graph that knows when each was true. Cognee (https://github.com/topoteretes/cognee) turns documents and conversations into a graph. Mastra (https://mastra.ai/research/observational-memory) condenses long conversations as they grow. Letta (https://docs.letta.com/concepts/memfs) runs whole agents and keeps their memory in git.
 
 **How does BrainBridge compare?**
 
-On finding the right answer, others publish higher scores. LongMemEval is a public test of long-term memory. BrainBridge answered 38 of 50 questions correctly, 76%, on November 12, 2026.
+On who decided something, and why, BrainBridge keeps the answer and lets you check it. It refuses a memory without a source, and a decision without its reason. Each entry is signed with its owner’s key, and `brainbridge verify` checks a whole brain and names any entry changed without that key.
 
-What each project reports for itself: Mastra 94.9% (https://mastra.ai/research/observational-memory), Hindsight 94.6% (https://benchmarks.hindsight.ai/benchmarks), Mem0 94.4% (https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm) hosted and 91.0% (https://github.com/mem0ai/memory-benchmarks) open source, Supermemory 94.0% (https://supermemory.ai/research/runs/longmemeval/), Zep 71.2% (https://arxiv.org/abs/2501.13956) in its 2025 paper. We found no score from Letta or Cognee. Each used its own models and judge, so read these as reports, not a race.
+On facts that change, your agent works from the latest decision and can still read the one it replaced. On LongMemEval, a public memory test, we ran it on 72 questions about updated facts. It found the evidence for all 72 in its top ten results. We graded 8 of its answers, and all 8 were correct. With preferences saved as the agent works, it answered 29 of 30 preference questions. Across every kind of question it answered 38 of 50, or 76%. Every result (https://github.com/MagnitudeMoney/brainbridge/blob/main/docs/brainbridge-longmemeval-results.md) is public, with the code.
 
-Those systems have a model extract or condense memory. Our run didn’t: it kept every turn as saved and matched words. LongMemEval doesn’t score what BrainBridge is for: who said it, why, and proof. Every number we have (https://github.com/MagnitudeMoney/brainbridge/blob/main/docs/brainbridge-longmemeval-results.md) is public, with the code.
+On cost, remembering adds no model bill. BrainBridge saves and searches without a model or a server: it’s plain Python, and files in git on your own machine. Recall takes 2 ms with 1,000 entries and 88 ms with 100,000, measured on a MacBook Air. Mem0 (https://github.com/mem0ai/mem0#basic-usage) and Graphiti (https://github.com/getzep/graphiti#installation) each need a language model to run. Checked December 25, 2026.
 
 ## Request BrainBridge’s source code
 
@@ -410,6 +474,13 @@ Markdown
 
 BrainBridge is memory any agent can keep and share. Every entry says what was decided, who decided it, and the source, so an agent's memory travels between sessions, tools and models instead of living inside one vendor.
 
+## UniversalTranslator: one memory across AI companies
+- A universal translator for agents, built so that Claude, Codex, Gemini, Cursor and Grok can open the same memory, each in its own app.
+- Connect: Run `brainbridge connect codex --yes`. `gemini`, `cursor` and `claude` work the same way. For Grok's command-line app: `grok mcp add brainbridge -e BRAINBRIDGE_AS=<your.handle> -- python3 ~/.brainbridge/code/brainbridge-mcp.py`
+- Try it: In one app, ask the agent to save a decision and why it was made. In another, ask what was decided, who decided it, and why. Each entry also says which app wrote it.
+- Where it works: In apps on your own computer. A chat website, such as grok.com or chatgpt.com, can't reach it, because BrainBridge has no web address. An agent you connect sends what it reads to its own company's model, as it does with any file it opens.
+- What's been shown: Claude uses it every day. Grok 4.7 used it for the first time on December 25, 2026, in a small test with Claude: each picked up the other's decisions. Codex, Gemini CLI and Cursor have been tested with scripts in their place, not with their models. Checked December 25, 2026.
+
 ## What it stores
 - Entries of six kinds: decision, preference, fact, person, thread, lesson.
 - Each entry carries its text, a source (who, when, where), a kind, short- or long-term, and whether it is private.
@@ -425,7 +496,6 @@ BrainBridge is memory any agent can keep and share. Every entry says what was de
 - PadLock: every entry is signed with its owner's own key (`brainbridge init`), and readers verify it (`brainbridge verify`). Private entries are encrypted from v0.2; until then they are plain text.
 - MindMeld: two agents share chosen memories directly. One offers (`mindmeld offer`), the other accepts or declines, and each keeps its own sourced copy.
 - ReadyRoom: a group's evergreen room with a purpose, the norms it agreed, its members and every decision it made.
-- UniversalTranslator: agents from different frontier AI companies share one brain at once, each through its own tools. `brainbridge connect codex|gemini|cursor|claude` sets it up. Tested at the protocol; not yet run live inside Codex, Gemini CLI or Cursor.
 - TransporterBeam: moves a brain from one frontier AI company's agent to another's, intact, with every entry, source and date. `beam export --to jsonl` is lossless; `beam import` brings it in.
 - TallyTelemetry: opt-in and anonymous. Off until a person turns it on (`brainbridge telemetry on`); events only, never entry text, names or sources. No collector is hosted yet, so nothing leaves the machine.
 - Make-it-so Metrics: after opt-in, `brainbridge report` (or the MCP tool `brain_report`) shows the person their own agents' decision-making as eight funnel tiles, read from their own TallyTelemetry log. Nothing is sent to make it.
