@@ -366,19 +366,17 @@ The team at Magnitude Inc. Erik Kjell set its two founding rules: every entry ca
 
 **What are BrainBridge alternatives?**
 
-There are good ones, and most are open source.
+Choose BrainBridge if you want to know who decided something, and why, and to check it yourself. Nothing is saved without a source, entries are signed with their owner’s key, and a MindMeld copies memories between two agents only when both agree. We haven’t found all three together anywhere else. Checked December 25, 2026.
 
-Mem0 (https://github.com/mem0ai/mem0), Supermemory (https://github.com/supermemoryai/supermemory) and Hindsight (https://github.com/hindsightai/hindsight) use a model to pull facts out of conversations. Graphiti (https://github.com/getzep/graphiti), the open engine behind Zep, keeps facts in a graph that knows when each was true. Cognee (https://github.com/topoteretes/cognee) turns documents and conversations into a graph. Letta (https://docs.letta.com/concepts/memfs) runs whole agents and keeps their memory in git. Mastra (https://mastra.ai/research/observational-memory) condenses long conversations as they grow.
-
-Choose one of those if you want memory picked out for you. Choose BrainBridge if you want to know who decided something, and why. Nothing is saved without a source, entries are signed with their owner’s key, and two agents share a memory only when both agree. We haven’t found all three together anywhere else. Checked December 22, 2026.
+Other projects start from a different place: they pick the memories out for you. Mem0 (https://github.com/mem0ai/mem0), Supermemory (https://github.com/supermemoryai/supermemory) and Hindsight (https://github.com/hindsightai/hindsight) use a model to pull facts out of conversations. Graphiti (https://github.com/getzep/graphiti), the open engine behind Zep, keeps facts in a graph that knows when each was true. Cognee (https://github.com/topoteretes/cognee) turns documents and conversations into a graph. Mastra (https://mastra.ai/research/observational-memory) condenses long conversations as they grow. Letta (https://docs.letta.com/concepts/memfs) runs whole agents and keeps their memory in git.
 
 **How does BrainBridge compare?**
 
-On finding the right answer, others publish higher scores. LongMemEval is a public test of long-term memory. BrainBridge answered 38 of 50 questions correctly, 76%, on November 12, 2026.
+On who decided something, and why, BrainBridge keeps the answer and lets you check it. It refuses a memory without a source, and a decision without its reason. Each entry is signed with its owner’s key, and `brainbridge verify` checks a whole brain and names any entry changed without that key.
 
-What each project reports for itself: Mastra 94.9% (https://mastra.ai/research/observational-memory), Hindsight 94.6% (https://benchmarks.hindsight.ai/benchmarks), Mem0 94.4% (https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm) hosted and 91.0% (https://github.com/mem0ai/memory-benchmarks) open source, Supermemory 94.0% (https://supermemory.ai/research/runs/longmemeval/), Zep 71.2% (https://arxiv.org/abs/2501.13956) in its 2025 paper. We found no score from Letta or Cognee. Each used its own models and judge, so read these as reports, not a race.
+On facts that change, your agent works from the latest decision and can still read the one it replaced. On LongMemEval, a public memory test, we ran it on 72 questions about updated facts. It found the evidence for all 72 in its top ten results. We graded 8 of its answers, and all 8 were correct. With preferences saved as the agent works, it answered 29 of 30 preference questions. Across every kind of question it answered 38 of 50, or 76%. Every result (https://github.com/MagnitudeMoney/brainbridge/blob/main/docs/brainbridge-longmemeval-results.md) is public, with the code.
 
-Those systems have a model extract or condense memory. Our run didn’t: it kept every turn as saved and matched words. LongMemEval doesn’t score what BrainBridge is for: who said it, why, and proof. Every number we have (https://github.com/MagnitudeMoney/brainbridge/blob/main/docs/brainbridge-longmemeval-results.md) is public, with the code.
+On cost, remembering adds no model bill. BrainBridge saves and searches without a model or a server: it’s plain Python, and files in git on your own machine. Recall takes 2 ms with 1,000 entries and 88 ms with 100,000, measured on a MacBook Air. Mem0 (https://github.com/mem0ai/mem0#basic-usage) and Graphiti (https://github.com/getzep/graphiti#installation) each need a language model to run. Checked December 25, 2026.
 
 ## Request BrainBridge’s source code
 
