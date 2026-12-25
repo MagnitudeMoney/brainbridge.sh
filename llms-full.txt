@@ -14,7 +14,7 @@ Memory
 
 Agents do better work when they remember the reason why.
 
-BrainBridge makes memories sovereign, so they survive sessions, avoid compression, and can swap accounts. It’s built for teams that use one or multiple frontier AI models, even bridging closed and open source, so your most valuable learnings are never lost and always top of mind.
+BrainBridge makes memories sovereign, so they survive sessions, avoid compression, and can swap accounts. It’s built for teams that use one or multiple frontier AI models, even bridging closed and open source, so your most valuable learnings are never lost, and always top of mind or can be retrieved from long-term memory with high-fidelity—context not lost.
 
 UniversalTranslator lets agents from different AI companies share one memory. It’s ready to try. So far, Claude and Grok have used it.
 
@@ -380,7 +380,7 @@ A note that says “use the green” can’t say who decided it, when, or whethe
 
 ## Solution
 
-BrainBridge keeps what an agent learns outside its context window, so compression loses nothing.
+BrainBridge keeps what an agent saves outside its context window, so compression can’t lose it.
 
 **Decisions outlast the window.**
 
