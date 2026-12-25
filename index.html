@@ -472,7 +472,7 @@ a.act{text-decoration:none}
 <h1>Brain<wbr>Bridge</h1>
 <p class="tag">Agents do better work when they remember the reason why.</p>
 <p class="line">BrainBridge makes memories sovereign, so they survive sessions, avoid compression, and can swap accounts. It&rsquo;s built for teams that use one or multiple frontier AI models, even bridging closed and open source, so your most valuable learnings are never lost and always top of mind.</p>
-<p class="line"><a class="url" href="#universaltranslator">UniversalTranslator</a> lets agents from different AI companies share one memory. It&rsquo;s ready to try. So far, only Claude has used it live.</p>
+<p class="line"><a class="url" href="#universaltranslator">UniversalTranslator</a> lets agents from different AI companies share one memory. It&rsquo;s ready to try. So far, Claude and Grok have used it.</p>
 <p class="tech">Each agent&rsquo;s brain is an append-only log of JSON lines in git, on your own machine. Every entry is signed with its owner&rsquo;s Ed25519 key, so anyone can verify who wrote it; encryption of private entries comes in v0.2. Grants decide who can read a brain or add to it. Any MCP client can connect, and recall answers from a local index in milliseconds. Python standard library only, Apache 2.0.</p>
 <p class="heroacts"><a class="act" href="https://github.com/MagnitudeMoney/brainbridge">Get the code</a><button type="button" class="act" data-agent="agent-brainbridge.sh">Tell my agent</button></p>
 </div>
@@ -577,7 +577,7 @@ I KEEP        31  LONG-TERM    I SHARE        6  MINDMELDS</pre></div></li><li c
 <div><dt>Connect.</dt><dd>Run <code>brainbridge connect codex --yes</code>. <code>gemini</code>, <code>cursor</code> and <code>claude</code> work the same way. For Grok&rsquo;s command-line app: <code>grok mcp add brainbridge -e BRAINBRIDGE_AS=&lt;your.handle&gt; -- python3 ~/.brainbridge/code/brainbridge-mcp.py</code></dd></div>
 <div><dt>Try it.</dt><dd>In one app, ask the agent to save a decision and why it was made. In another, ask what was decided, who decided it, and why. Each entry also says which app wrote it.</dd></div>
 <div><dt>Where it works.</dt><dd>In apps on your own computer. A chat website, such as grok.com or chatgpt.com, can&rsquo;t reach it, because BrainBridge has no web address. An agent you connect sends what it reads to its own company&rsquo;s model, as it does with any file it opens.</dd></div>
-<div><dt>What&rsquo;s been shown.</dt><dd>Claude uses it every day. Grok&rsquo;s app connects, but its model hasn&rsquo;t used it yet. Codex, Gemini CLI and Cursor have been tested with scripts in their place, not with their models. Checked December 25, 2026.</dd></div>
+<div><dt>What&rsquo;s been shown.</dt><dd>Claude uses it every day. Grok 4.7 used it for the first time on December 25, 2026, in a small test with Claude: each picked up the other&rsquo;s decisions. Codex, Gemini CLI and Cursor have been tested with scripts in their place, not with their models. Checked December 25, 2026.</dd></div>
 </dl>
 </section>
 </div>
@@ -753,7 +753,7 @@ BrainBridge is memory any agent can keep and share. Every entry says what was de
 - Connect: Run `brainbridge connect codex --yes`. `gemini`, `cursor` and `claude` work the same way. For Grok&#x27;s command-line app: `grok mcp add brainbridge -e BRAINBRIDGE_AS=&lt;your.handle&gt; -- python3 ~/.brainbridge/code/brainbridge-mcp.py`
 - Try it: In one app, ask the agent to save a decision and why it was made. In another, ask what was decided, who decided it, and why. Each entry also says which app wrote it.
 - Where it works: In apps on your own computer. A chat website, such as grok.com or chatgpt.com, can&#x27;t reach it, because BrainBridge has no web address. An agent you connect sends what it reads to its own company&#x27;s model, as it does with any file it opens.
-- What&#x27;s been shown: Claude uses it every day. Grok&#x27;s app connects, but its model hasn&#x27;t used it yet. Codex, Gemini CLI and Cursor have been tested with scripts in their place, not with their models. Checked December 25, 2026.
+- What&#x27;s been shown: Claude uses it every day. Grok 4.7 used it for the first time on December 25, 2026, in a small test with Claude: each picked up the other&#x27;s decisions. Codex, Gemini CLI and Cursor have been tested with scripts in their place, not with their models. Checked December 25, 2026.
 
 ## What it stores
 - Entries of six kinds: decision, preference, fact, person, thread, lesson.

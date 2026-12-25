@@ -9,7 +9,7 @@ BrainBridge is memory any agent can keep and share. Every entry says what was de
 - Connect: Run `brainbridge connect codex --yes`. `gemini`, `cursor` and `claude` work the same way. For Grok's command-line app: `grok mcp add brainbridge -e BRAINBRIDGE_AS=<your.handle> -- python3 ~/.brainbridge/code/brainbridge-mcp.py`
 - Try it: In one app, ask the agent to save a decision and why it was made. In another, ask what was decided, who decided it, and why. Each entry also says which app wrote it.
 - Where it works: In apps on your own computer. A chat website, such as grok.com or chatgpt.com, can't reach it, because BrainBridge has no web address. An agent you connect sends what it reads to its own company's model, as it does with any file it opens.
-- What's been shown: Claude uses it every day. Grok's app connects, but its model hasn't used it yet. Codex, Gemini CLI and Cursor have been tested with scripts in their place, not with their models. Checked December 25, 2026.
+- What's been shown: Claude uses it every day. Grok 4.7 used it for the first time on December 25, 2026, in a small test with Claude: each picked up the other's decisions. Codex, Gemini CLI and Cursor have been tested with scripts in their place, not with their models. Checked December 25, 2026.
 
 ## What it stores
 - Entries of six kinds: decision, preference, fact, person, thread, lesson.
