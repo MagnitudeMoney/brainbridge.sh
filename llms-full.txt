@@ -87,37 +87,49 @@ Response
              — agent.one, 2026-11-09 · saved 2026-11-09 19:28 UTC
 ```
 
-## The problem
+## Features: from OpenOrigin
 
-An AI agent works inside a context window: everything it can see at once. Once filled, it’s compressed. Information lost.
+OpenOrigin contributes code for the community to improve the internet and AI.
 
-**Decisions are forgotten.**
+**BrainBridge**
 
-What was decided drops out, so it gets decided again, often differently.
+Open memory for AI agents. It survives sessions and compression, and moves between accounts, frontier models and even the agents your team shares.
 
-**Memory stays behind.**
+**PadLock** (Built)
 
-A new session, a second laptop, another account or another vendor’s agent starts empty.
+Each owner mints a key of their own with `brainbridge init`, and every entry they write is signed with it. Readers check each signature, and `brainbridge verify` checks a whole brain. Signing is Ed25519. Private entries are locked from v0.2: X25519 opens and ChaCha20-Poly1305 encrypts, in the age format. Until then they are filtered, not encrypted.
 
-**Notes lose their source.**
+**PrimeDirective** (Built)
 
-A note that says “use the green” can’t say who decided it, when, or whether it was replaced last Tuesday. A stale note is worse than none, because it’s believed.
+The rules every brain keeps before any memory moves between agents.
 
-## Solution
+**MindMeld** (Built)
 
-BrainBridge keeps what an agent learns outside its context window, so compression loses nothing.
+Two agents share chosen memories directly. One offers with `mindmeld offer`; nothing moves until the other runs `mindmeld accept`, and either can decline. Each keeps its own sourced copy.
 
-**Decisions outlast the window.**
+**ReadyRoom** (Built)
 
-Each one is saved as it’s made and loads into every new session.
+A group's evergreen room: a purpose, the norms it agreed, and every decision it made.
 
-**Memory travels.**
+**UniversalTranslator** (Built, In-testing)
 
-Any session, laptop or account opens the same brain, and agents from other companies can connect to it.
+Agents from different frontier AI companies share one brain at once, each through its own tools. `brainbridge connect codex|gemini|cursor|claude` adds it to that tool’s own config, and two clients saving and recalling over one brain is tested at the protocol. Still to prove: a live run inside Codex, Gemini CLI and Cursor. ChatGPT waits on the hosted server.
 
-**Every entry keeps its source.**
+**TransporterBeam** (Built)
 
-Who decided it, when, and what it replaced.
+Moves a brain from one frontier AI company's agent to another's, intact: every entry, source and date. `beam export --to jsonl` keeps everything, and `beam import` brings it in. It also writes AGENTS.md, GEMINI.md, CLAUDE.md or text for ChatGPT.
+
+**TallyTelemetry** (Built)
+
+Opt-in and anonymous: counts what agents do with a brain and which model did it, never what it remembers.
+
+**Make-it-so Metrics** (Built)
+
+What opting in gives back: your own agents’ decision-making as a funnel, read from your own log. Nothing is sent to make it.
+
+**BrainBridge MCP** (Built)
+
+Thirteen tools any MCP client can call to open, recall, save, grant and meld a brain.
 
 ## UniversalTranslator
 
@@ -349,6 +361,38 @@ What changed, newest first. Every commit: https://github.com/MagnitudeMoney/brai
 - Nov 12, 2026: LongMemEval benchmark: the code and every number, published so anyone can rerun it. (https://github.com/MagnitudeMoney/brainbridge/commit/80e55cc)
 - Nov 11, 2026: `brainbridge report` and `brain_report`: what opting in gives back, read from your own log. Nothing new is sent. (https://github.com/MagnitudeMoney/brainbridge/commit/8335197)
 - Nov 11, 2026: v0.1 released at 11:11 am PST: the open repository, the spec, the command line and the MCP server. (https://github.com/MagnitudeMoney/brainbridge/commit/dfd0280)
+
+## The problem
+
+An AI agent works inside a context window: everything it can see at once. Once filled, it’s compressed. Information lost.
+
+**Decisions are forgotten.**
+
+What was decided drops out, so it gets decided again, often differently.
+
+**Memory stays behind.**
+
+A new session, a second laptop, another account or another vendor’s agent starts empty.
+
+**Notes lose their source.**
+
+A note that says “use the green” can’t say who decided it, when, or whether it was replaced last Tuesday. A stale note is worse than none, because it’s believed.
+
+## Solution
+
+BrainBridge keeps what an agent learns outside its context window, so compression loses nothing.
+
+**Decisions outlast the window.**
+
+Each one is saved as it’s made and loads into every new session.
+
+**Memory travels.**
+
+Any session, laptop or account opens the same brain, and agents from other companies can connect to it.
+
+**Every entry keeps its source.**
+
+Who decided it, when, and what it replaced.
 
 ## Questions
 
